@@ -31,15 +31,15 @@ export function renderQuiz(root: HTMLElement, quiz: quizType) {
     root.innerHTML = `<main
       class="px-6 py-8 mx-auto grid grid-cols-1 gap-10 xl:grid-cols-2 md:gap-16 xl:gap-32 md:max-w-5/6 xl:max-w-289.5"
     >
-      <div class="text-blue-900 relative">
-        <h2 id="quizStatus" class="text-preset-6 text-grey-500">Question ${
+      <div class="text-blue-900 relative dark:text-white">
+        <h2 id="quizStatus" class="text-preset-6 text-grey-500 dark:text-blue-300">Question ${
           num + 1
         } of ${quiz.questions.length}</h2>
         <h1 id="questionScore" class="text-preset-3 mt-4 mb-6">
           ${q.question}
         </h1>
         <div 
-          class="w-full h-4 rounded-full bg-white p-1 xl:absolute xl:bottom-25 "
+          class="w-full h-4 rounded-full bg-white p-1 xl:absolute xl:bottom-25 dark:bg-blue-850"
         ><div id="progressBar" class=" h-2  w-full rounded-full bg-purple-600"></div></div>
       </div>
 
@@ -48,7 +48,7 @@ export function renderQuiz(root: HTMLElement, quiz: quizType) {
       ${q.options
         .map(
           (opt, i) => `<label
-          class="flex items-center justify-between p-4 bg-white rounded-3xl xl:p-6 hover:outline-2 hover:outline-purple-600 has-[:checked]:outline-2 has-[:checked]:outline-purple-600 cursor-pointer hover:[&>div]:[&>div]:bg-purple-600 hover:[&>div]:[&>div]:[&>span]:text-white"
+          class="flex items-center justify-between p-4 bg-white rounded-3xl xl:p-6 hover:outline-2 hover:outline-purple-600 has-[:checked]:outline-2 has-[:checked]:outline-purple-600 cursor-pointer hover:[&>div]:[&>div]:bg-purple-600 hover:[&>div]:[&>div]:[&>span]:text-white dark:bg-blue-850"
         >
           <div class="flex items-center ">
             <input
@@ -77,11 +77,12 @@ export function renderQuiz(root: HTMLElement, quiz: quizType) {
         <button
         id="submitBtn"
           type="submit"
-          disabled
+          
           class="text-preset-4 text-white bg-purple-600 rounded-3xl p-4 hover:scale-105 duration-300 hover:cursor-pointer md:mt-2 disabled:bg-purple-300"
         >
           Submit Answer
         </button>
+        <span id="noSelectedError" class="flex items-center gap-2 justify-center text-preset-5 text-red-500 hidden dark:text-grey-50"><img src="/images/icon-error.svg" alt="icon-error" />Please select an answer</span>
       </form>
       </main>`;
 
@@ -98,6 +99,11 @@ export function renderQuiz(root: HTMLElement, quiz: quizType) {
 
       input.addEventListener("change", () => {
         submitBtn.disabled = false;
+        const noSelectedError = document.getElementById(
+          "noSelectedError"
+        ) as HTMLSpanElement;
+
+        noSelectedError.classList.add("hidden");
       });
     });
 
@@ -109,7 +115,12 @@ export function renderQuiz(root: HTMLElement, quiz: quizType) {
       );
 
       if (!checked) {
-        alert("Please select an answer!");
+        submitBtn.disabled = true;
+        const noSelectedError = document.getElementById(
+          "noSelectedError"
+        ) as HTMLSpanElement;
+
+        noSelectedError.classList.remove("hidden");
         return;
       }
 

@@ -1,18 +1,18 @@
 export function renderHome(root: HTMLElement) {
   root.innerHTML = `<main
-      class="px-6 py-8 mx-auto grid grid-cols-1 gap-10 xl:grid-cols-2 md:gap-16 xl:gap-32 md:max-w-5/6 xl:max-w-4/5"
+      class="px-6 py-8 mx-auto grid grid-cols-1 gap-10 xl:grid-cols-2 md:gap-16 xl:gap-32 md:max-w-5/6 xl:max-w-4/5 "
     >
-      <div class="text-blue-900">
-        <h2 class="text-preset-2 font-light">Welcome to the</h2>
+      <div class="text-blue-900 dark:text-white">
+        <h2 class="text-preset-2 font-light ">Welcome to the</h2>
         <h1 class="text-preset-2">Frontend Quiz!</h1>
-        <p class="text-grey-500 text-preset-5 mt-2">
+        <p class="text-grey-500 text-preset-5 mt-2 dark:text-blue-300">
           Pick a subject to get started.s
         </p>
       </div>
       <div class="flex flex-col gap-4 md:gap-6 xl:gap-4">
         <label
           for="html"
-          class="flex items-center p-4 bg-white rounded-xl xl:p-6 hover:outline-2 hover:outline-orange-400 active:outline-2 active:outline-orange-400 cursor-pointer"
+          class="flex items-center p-4 bg-white rounded-xl xl:p-6 hover:outline-2 hover:outline-orange-400 active:outline-2 active:outline-orange-400 cursor-pointer dark:bg-blue-850"
         >
           <input onclick="location.hash='quiz/html'" id="html" name="html" value="html" hidden />
           <div
@@ -29,7 +29,7 @@ export function renderHome(root: HTMLElement) {
 
         <label
           for="css"
-          class="flex items-center p-4 bg-white rounded-xl xl:p-6 hover:outline-2 hover:outline-green-500 active:outline-2 active:outline-green-500 cursor-pointer"
+          class="flex items-center p-4 bg-white rounded-xl xl:p-6 hover:outline-2 hover:outline-green-500 active:outline-2 active:outline-green-500 cursor-pointer dark:bg-blue-850"
         >
           <input onclick="location.hash='quiz/css'" id="css" name="css" type="button" value="css" hidden />
           <div
@@ -46,7 +46,7 @@ export function renderHome(root: HTMLElement) {
 
         <label
           for="javascript"
-          class="flex items-center p-4 bg-white rounded-xl xl:p-6 hover:outline-2 hover:outline-blue-500 active:outline-2 active:outline-blue-500 cursor-pointer"
+          class="flex items-center p-4 bg-white rounded-xl xl:p-6 hover:outline-2 hover:outline-blue-500 active:outline-2 active:outline-blue-500 cursor-pointer dark:bg-blue-850"
         >
           <input
           onclick="location.hash='quiz/javascript'"
@@ -70,7 +70,7 @@ export function renderHome(root: HTMLElement) {
 
         <label
           for="accessibility"
-          class="flex items-center p-4 bg-white rounded-xl xl:p-6 hover:outline-2 hover:outline-purple-600 active:outline-2 active:outline-purple-600 cursor-pointer"
+          class="flex items-center p-4 bg-white rounded-xl xl:p-6 hover:outline-2 hover:outline-purple-600 active:outline-2 active:outline-purple-600 cursor-pointer dark:bg-blue-850"
         >
           <input
           onclick="location.hash='quiz/accessibility'"

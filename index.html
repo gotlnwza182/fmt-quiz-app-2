@@ -7,7 +7,7 @@
     <title>Frontend Mentor | Frontend quiz app</title>
   </head>
   <body
-    class="bg-grey-50 min-h-screen bg-[url(/images/pattern-background-mobile-light.svg)] bg-no-repeat bg-cover md:bg-[url(/images/pattern-background-tablet-light.svg)] xl:bg-[url(/images/pattern-background-desktop-light.svg)]"
+    class="bg-grey-50 min-h-screen bg-[url(/images/pattern-background-mobile-light.svg)] bg-no-repeat bg-cover md:bg-[url(/images/pattern-background-tablet-light.svg)] xl:bg-[url(/images/pattern-background-desktop-light.svg)] dark:bg-blue-900 dark:bg-[url(/images/pattern-background-mobile-dark.svg)] md:dark:bg-[url(/images/pattern-background-tablet-dark.svg)] xl:dark:bg-[url(/images/pattern-background-desktop-dark.svg)] dark:text-white"
   >
     <nav
       class="flex items-center justify-between px-6 py-4 mx-auto md:max-w-5/6 xl:max-w-289.5 md:pt-12 xl:pt-24 xl:pb-18"
@@ -15,7 +15,7 @@
       <div id="logo" class="flex items-center gap-4">
         <div
           id="logoBg"
-          class="w-10 h-10 flex items-center justify-center md:w-14 md:h-14"
+          class="w-10 h-10 flex items-center rounded-sm md:rounded-lg justify-center md:w-14 md:h-14"
         >
           <img
             id="logoImg"
@@ -26,18 +26,40 @@
         <p id="logoText" class="text-preset-4"></p>
       </div>
       <div class="flex gap-4">
-        <img src="/images/icon-sun-dark.svg" alt="icon-sun-dark" />
-        <input type="checkbox" name="theme" id="theme" class="peer hidden" />
+        <img
+          src="/images/icon-sun-dark.svg"
+          alt="icon-sun-dark"
+          class="dark:hidden"
+        />
+        <img
+          src="/images/icon-sun-light.svg"
+          alt="icon-sun-light"
+          class="hidden dark:block"
+        />
+        <input
+          id="theme"
+          type="checkbox"
+          name="theme"
+          id="theme"
+          class="peer hidden"
+        />
         <label
           for="theme"
           class="w-12 h-7 bg-purple-600 rounded-full relative cursor-pointer before:content-[''] before:w-5 before:h-5 before:absolute before:bg-white before:rounded-full before:transition before:m-1 peer-checked:before:translate-x-5"
         ></label>
-        <img src="/images/icon-moon-dark.svg" alt="" />
+        <img
+          src="/images/icon-moon-dark.svg"
+          alt="icon-moon-dark"
+          class="dark:hidden"
+        />
+        <img
+          src="/images/icon-moon-light.svg"
+          alt="icon-moon-light"
+          class="hidden dark:block"
+        />
       </div>
     </nav>
     <div id="app"></div>
-
-    
 
     <script type="module" src="/src/main.ts"></script>
   </body>

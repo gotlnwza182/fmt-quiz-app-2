@@ -88,5 +88,21 @@ function router() {
   }
 }
 
+const theme = document.getElementById("theme") as HTMLInputElement;
+
+theme.addEventListener("change", (e: Event) => {
+  const htmlTag = document.documentElement;
+  const target = e.target as HTMLInputElement;
+  console.log(target.checked);
+  if (!target.checked) {
+    htmlTag.classList.remove("dark");
+  } else {
+    htmlTag.classList.add("dark");
+  }
+
+  // if (!checked) {
+  // }
+});
+
 window.addEventListener("hashchange", router);
 window.addEventListener("load", loadData);
