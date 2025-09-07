@@ -82,7 +82,7 @@ export function renderQuiz(root: HTMLElement, quiz: quizType) {
         >
           Submit Answer
         </button>
-        <span id="noSelectedError" class="flex items-center gap-2 justify-center text-preset-5 text-red-500 hidden dark:text-grey-50"><img src="/images/icon-error.svg" alt="icon-error" />Please select an answer</span>
+        <span id="noSelectedError" class=" items-center gap-2 justify-center text-preset-5 text-red-500 hidden dark:text-grey-50"><img src="/images/icon-error.svg" alt="icon-error" />Please select an answer</span>
       </form>
       </main>`;
 
@@ -104,6 +104,7 @@ export function renderQuiz(root: HTMLElement, quiz: quizType) {
         ) as HTMLSpanElement;
 
         noSelectedError.classList.add("hidden");
+        noSelectedError.classList.remove("flex");
       });
     });
 
@@ -121,6 +122,7 @@ export function renderQuiz(root: HTMLElement, quiz: quizType) {
         ) as HTMLSpanElement;
 
         noSelectedError.classList.remove("hidden");
+        noSelectedError.classList.add("flex");
         return;
       }
 
